@@ -485,16 +485,8 @@ fn main() -> ! {
                             };
                             // Must write AFTER writing response, otherwise the
                             // client interprets this debug message as the response
-                            let mut text: String<64> = String::new();
-                            write!(
-                                &mut text,
-                                "Handled command {}:{}:{}:{}\r\n",
-                                buf[0], buf[1], buf[2], buf[3]
-                            )
-                            .unwrap();
                             // let _ = serial.write(text.as_bytes());
 
-                            fill_grid_pixels(&state, &mut matrix);
                         }
                         (None, _) => {}
                     }
